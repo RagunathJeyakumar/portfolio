@@ -1,0 +1,40 @@
+/* ============================================================
+   App — Global Layout & Scroll Progress
+   ============================================================ */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Scroll progress bar */
+.app__progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary-bright), var(--color-secondary-raw));
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* Section dividers — ambient glow between sections */
+main > section {
+  position: relative;
+}
+
+main > section + section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+}
